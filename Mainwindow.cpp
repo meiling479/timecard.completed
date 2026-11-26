@@ -10,6 +10,7 @@
 #include <QStandardPaths>
 #include <QTextStream>
 #include <QDesktopServices>
+#include <algorithm>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -566,6 +567,10 @@ void MainWindow::initMonthTable(int year, int month)
         set(4, "");//退勤
         set(5, "");//予定
     }
+    //セル設定
+    ui->TimeCardTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    ui->TimeCardTable->setFocusPolicy(Qt::NoFocus);
+    ui->TimeCardTable->setSelectionMode(QAbstractItemView::NoSelection);
     //列幅固定
     ui->TimeCardTable->setColumnWidth(0, 30);//月
     ui->TimeCardTable->setColumnWidth(1, 30);//日
@@ -689,7 +694,7 @@ void MainWindow::deletePlan(const QDate &from, const QDate &to, const QString &n
 
     QTextStream out(&file);
     out.setEncoding(QStringConverter::System);
-    for (const QString &line : lines)
+    for (const QString &line : std::as_const(lines))
     {
         out <<line << "\n";
     }

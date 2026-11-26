@@ -24,12 +24,10 @@ DeletePlanDialog::DeletePlanDialog(const QStringList &names, QWidget *parent)
             &QPushButton::clicked,
             this,
             &QDialog::accept);
-
     connect (ui->comboBoxName,
             &QComboBox::currentTextChanged,
             this,
             &DeletePlanDialog::updatePlanList);
-
     connect (ui->dateFrom,
             &QDateEdit::dateChanged,
             this,
@@ -37,7 +35,6 @@ DeletePlanDialog::DeletePlanDialog(const QStringList &names, QWidget *parent)
                 {
                 ui->dateTo->setDate(date);
             });
-
     connect (ui->dateTo,
             &QDateEdit::dateChanged,
             this,
@@ -65,21 +62,18 @@ QDate DeletePlanDialog::toDate() const
 
 QString DeletePlanDialog::planText() const
 {
-    if (!ui->planList->currentItem())
-        return "";
+    if (!ui->planList->currentItem()) return "";
     return ui->planList->currentItem()->text();
 }
 
 void DeletePlanDialog::updatePlanList()
 {
     ui->planList->clear();
-
     QString path  = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation)
                    + "/plan.csv";
 
     QFile file(path);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
-        return;
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) return;
 
     QTextStream in(&file);
     in.setEncoding(QStringConverter::System);
@@ -87,8 +81,7 @@ void DeletePlanDialog::updatePlanList()
     {
         QString line = in.readLine();
         QStringList cols = line.split(",");
-        if (cols.size() < 3)
-            continue;
+        if (cols.size() < 3) continue;
 
         QDate date = QDate::fromString(cols[0], "yyyy/MM/dd");
         QString name = cols[1].trimmed();

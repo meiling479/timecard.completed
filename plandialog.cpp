@@ -8,8 +8,8 @@ PlanDialog::PlanDialog(const QStringList &personList, QWidget *parent)
 {
     ui->setupUi(this);
     ui->comboName->addItems(personList);
-
     ui->lineEditDetail->setVisible(false);
+
     //今日の日付設定
     ui->dateFrom->setCalendarPopup(true);
     ui->dateFrom->setDate(QDate::currentDate());
@@ -24,7 +24,6 @@ PlanDialog::PlanDialog(const QStringList &personList, QWidget *parent)
             &QPushButton::clicked,
             this,
             &QDialog::reject);
-
     connect (ui->dateFrom,
             &QDateEdit::dateChanged,
             this,
