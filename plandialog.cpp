@@ -67,7 +67,6 @@ void PlanDialog::on_btnTrip_clicked()
     m_selectedPlanType ="出張";
     ui->labelDetailPrompt->setText("出張先入力：");
     ui->lineEditDetail->setVisible(true);
-    ui->lineEditDetail->setVisible(true);
     ui->lineEditDetail->setPlaceholderText("例：奥尻");
     ui->lineEditDetail->setFocus();
 }
@@ -76,7 +75,6 @@ void PlanDialog::on_btnOther_clicked()
 {
     m_selectedPlanType ="その他";
     ui->labelDetailPrompt->setText("予定内容入力：");
-    ui->lineEditDetail->setVisible(true);
     ui->lineEditDetail->setVisible(true);
     ui->lineEditDetail->setPlaceholderText("例：病院");
     ui->lineEditDetail->setFocus();
